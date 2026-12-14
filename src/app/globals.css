@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   SpaceMS design tokens
+   ───────────────────────────────────────────── */
+@theme {
+  --color-charcoal: #202522;
+  --color-charcoal-soft: #2c322e;
+  --color-ivory: #eae7df;
+  --color-ivory-light: #f4f2ed;
+  --color-sand: #a69a84;
+  --color-sand-dark: #857a66;
+  --color-sage: #64766b;
+  --color-sage-dark: #4f5f55;
+  --color-white: #ffffff;
+  --color-line: rgb(32 37 34 / 0.12);
+  --color-studio: #f5f4fa; /* matches the HAT product photograph background */
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-label: 0.22em;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-3xl: 1920px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-charcoal font-sans antialiased;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-white);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-sage;
+  }
+  .display-xl {
+    @apply font-light tracking-[-0.03em] leading-[1.02] text-[2.6rem] sm:text-6xl lg:text-7xl xl:text-[5.5rem];
+  }
+  .display-lg {
+    @apply font-light tracking-[-0.025em] leading-[1.06] text-[2.1rem] sm:text-5xl lg:text-6xl;
+  }
+  .display-md {
+    @apply font-light tracking-[-0.02em] leading-[1.12] text-3xl sm:text-4xl lg:text-[2.75rem];
+  }
+  .body-lg {
+    @apply text-base sm:text-lg leading-[1.75] text-charcoal/75;
+  }
+  .body {
+    @apply text-[15px] leading-[1.8] text-charcoal/70;
+  }
+  .section {
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-premium);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
