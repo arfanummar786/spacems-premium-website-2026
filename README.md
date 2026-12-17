@@ -25,7 +25,7 @@ npm.cmd run start      # serve the production build
 | `/` | Home |
 | `/about-us` | About Us |
 | `/products` | Product catalogue (all 8 categories) |
-| `/products/hat` | HAT – Height Adjustable Table: product film slot, interactive raise/lower demo, benefits, enquiry, related products |
+| `/products/hat` | HAT – Height Adjustable Table: product film, interactive raise/lower demo, benefits, enquiry, related products |
 | `/products/[slug]` | Category pages: workstations, office-desks, executive-furniture, conference-tables, ergonomic-seating, soft-seating, storage-solutions |
 | `/projects` | Project gallery: real SpaceMS projects plus clearly labelled inspiration imagery, filterable by space type |
 | `/manufacturing-capacity` | Manufacturing Capacity |
@@ -48,21 +48,17 @@ Forms validate on the client and on the server (`src/lib/enquiry.ts`), include a
 - **Production:** set `ENQUIRY_WEBHOOK_URL`. Each enquiry is POSTed there as JSON, so you can connect a CRM, Zapier/Make, or an email relay that forwards to enquiries@spacems.com.
 - **Without the variable:** enquiries are appended to `.data/enquiries.ndjson`. This works locally but not on serverless hosts.
 
-## HAT product video – status
+## HAT product video
 
-No authentic SpaceMS HAT film exists yet. The supplied `Height Adjustable Table.mp4` is a **Featherlite-branded** promotional film, so it is not used. The HAT page shows the product photograph as a poster, with a "Product film coming soon" label.
+The HAT page opens with `public/assets/video/hat-demo.mp4`, a 3D-rendered SpaceMS product demo (1280×720, 32 s, no audio, look-and-feel version). Paths are set in `src/data/hat.ts`. To replace it with a full HD version, overwrite the file and its poster, `hat-demo-poster.jpg`.
 
-To add an authentic SpaceMS film (white studio, front-facing, 16:9, H.264, 1920×1080, no audio):
+It autoplays muted, looped and inline when in view, with a discreet play/pause button. It also respects reduced-motion settings.
 
-1. Save it as `public/assets/video/hat-demo.mp4`.
-2. In `src/data/hat.ts`, set `video: "/assets/video/hat-demo.mp4"`.
-
-It will autoplay muted, looped and inline when scrolled into view, with no default controls apart from a discreet play/pause button. It also respects reduced-motion settings.
+The supplied `Height Adjustable Table.mp4` is a **Featherlite-branded** promotional film, so it is not used.
 
 ## Placeholders awaiting approval
 
 - Client logos and testimonials (`src/components/sections/ClientsTestimonials.tsx`)
-- HAT product film (see above)
 - Authentic SpaceMS product photography to replace the "Illustrative image" stock photos
 
 ## Deployment

@@ -46,7 +46,7 @@ export default function HatPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
 
-      {/* SECTION 1 – PRODUCT HERO */}
+      {/* SECTION 1 – PRODUCT HERO, opens with the product film */}
       <section className="relative overflow-hidden bg-studio pt-[76px] lg:pt-[88px]">
         <div className="container-x pt-8">
           <nav aria-label="Breadcrumb">
@@ -96,33 +96,21 @@ export default function HatPage() {
               </a>
             </Reveal>
           </div>
-          <div className="relative lg:col-span-7">
-            <span className="pointer-events-none absolute -top-6 right-0 select-none text-[28vw] font-semibold leading-none tracking-tighter text-charcoal/[0.04] lg:text-[17vw]" aria-hidden>
-              HAT
-            </span>
-            <RevealImage className="relative mx-auto aspect-square w-full max-w-[760px]">
-              <Image
-                src="/assets/hat/hat-product-reference.png"
-                alt="SpaceMS HAT height adjustable table with wooden tabletop, dark edge, white two-leg frame and under-desk control switch"
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                quality={85}
-                className="object-contain"
-              />
+          <div className="relative order-first lg:order-none lg:col-span-7">
+            <RevealImage className="relative w-full">
+              <HatVideo />
             </RevealImage>
           </div>
         </div>
       </section>
 
-      {/* SECTION 2 – PRODUCT VIDEO */}
-      <section className="section bg-white" aria-labelledby="hat-film">
+      {/* SECTION 2 – PRODUCT PHOTOGRAPH */}
+      <section className="section bg-white" aria-labelledby="hat-touch">
         <div className="container-x">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <p className="eyebrow">In motion</p>
-              <h2 id="hat-film" className="display-lg mt-5">
+              <p className="eyebrow">The table</p>
+              <h2 id="hat-touch" className="display-lg mt-5">
                 Up and down, at the touch of a switch.
               </h2>
             </Reveal>
@@ -133,8 +121,14 @@ export default function HatPage() {
               </p>
             </Reveal>
           </div>
-          <Reveal delay={0.1} className="mt-14">
-            <HatVideo className="border border-line" />
+          <Reveal delay={0.1} className="relative mt-14 aspect-square overflow-hidden border border-line bg-studio sm:aspect-video">
+            <Image
+              src="/assets/hat/hat-product-reference.png"
+              alt="SpaceMS HAT height adjustable table with wooden tabletop, dark edge, white two-leg frame and under-desk control switch"
+              fill
+              sizes="(min-width: 1024px) 80vw, 100vw"
+              className="object-contain p-6 sm:p-12"
+            />
           </Reveal>
         </div>
       </section>
